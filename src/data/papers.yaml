@@ -10,6 +10,7 @@
     en: Every training run leaves evidence about how models learn. We study models that read it, and predict how other training runs will go before they are run.
     zh: 每一次训练都会留下模型如何学习的证据。我们研究能读懂这些证据的模型，在训练开始之前预测它的走向。
   pdf: https://arxiv.org/pdf/2610.37001
+  image: meta-models.png
   bibtex: |
     @article{li2026metamodels,
       title = {Meta Models: Models that Model Learning},
