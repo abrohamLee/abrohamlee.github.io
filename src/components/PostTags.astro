@@ -1,0 +1,14 @@
+---
+import { sections } from '../lib/data';
+import { formatDate, t, type Lang } from '../lib/i18n';
+import type { PostVersion } from '../lib/posts';
+// Section, a language tag when the post is not in the interface language, and optionally the date.
+interface Props { version: PostVersion; lang: Lang; date?: boolean }
+const { version: v, lang, date = false } = Astro.props;
+const section = sections().find((s) => s.id === v.section);
+---
+<span class="tags">
+  {section && <span class="tag">{section[lang]}</span>}
+  {v.lang !== lang && <span class="tag" lang={v.lang}>{t(lang, v.lang === 'zh' ? 'inChinese' : 'inEnglish')}</span>}
+  {date && <time datetime={v.date.toISOString().slice(0, 10)}>{formatDate(v.date, lang)}</time>}
+</span>

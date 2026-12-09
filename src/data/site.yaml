@@ -1,0 +1,39 @@
+name: Abraham Li
+email: lpeihang18@gmail.com
+
+hero:
+  en: Kepler found his laws in Tycho's tables of where the planets had been. Deep learning has millions of logged training runs and no laws yet. I'd like to know if they are in there.
+  zh: 开普勒是从第谷记录行星位置的表格里找到定律的。深度学习已经有上百万条训练记录，却还没有定律。我想知道它们是不是就藏在里面。
+
+about:
+  en: >-
+    I'm interested in learning as a natural phenomenon: something you can measure, predict, and be wrong about.
+    I like questions where the forecast is written down before the experiment and checked after it.
+    I distrust explanations that only work in hindsight, and I have a soft spot for negative results.
+    Away from research I read history, mostly Chinese history and the Second World War.
+  # Keep Chinese paragraphs on one line: a line break here would show up as a stray space.
+  zh: 我把「学习」当作一种自然现象来看：可以测量，可以预测，也可以被证明预测错了。我喜欢那种能在实验前写下预测、实验后核对的问题。我不太相信只能事后成立的解释，对负面结果有偏爱。研究之外我爱读历史，尤其是中国历史和二战史。
+
+questions:
+  en:
+    - Can you tell how a training run will end before running it, and what is the smallest thing that can tell you?
+    - When a model fits a physical system, has it learned the law or only the trajectory?
+    - Which "free choices" in training really are free, and which quietly change what gets learned?
+    - How much of research can be automated, and how would we know the result was any good?
+  zh:
+    - 一次训练的结局能不能在开始前就知道？能做到这一点的最小的东西是什么？
+    - 模型拟合了一个物理系统的数据，它学到的是定律，还是只是轨迹？
+    - 训练里那些「随便选」的设定，哪些真的无所谓，哪些悄悄改变了学到的东西？
+    - 研究本身能自动化到什么程度？我们又怎么判断做出来的东西好不好？
+
+contact:
+  en: I'm glad to hear from anyone who wants deep learning to be a predictive science, or who simply found something here interesting. A short email about what you are working on is the best way in.
+  zh: 如果你也希望深度学习成为一门能做预测的科学，或者只是觉得这里有些东西有意思，欢迎来信。用一封短邮件说说你在做什么，是最好的开场。
+
+links:
+  - label: Google Scholar
+    href: https://scholar.google.com/citations?user=OfKGeIUAAAAJ&hl=en
+  - label: X
+    href: https://x.com/abraham_li502
+  - label: LinkedIn
+    href: https://www.linkedin.com/in/abraham-li-b111052b7/

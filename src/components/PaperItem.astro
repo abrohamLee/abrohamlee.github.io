@@ -1,0 +1,28 @@
+---
+import CopyButton from './CopyButton.astro';
+import { OUT } from './icons';
+import { paperPlaceholderSvg } from '../lib/art';
+import { pick, t, type Lang } from '../lib/i18n';
+import type { Paper } from '../lib/data';
+interface Props { paper: Paper; lang: Lang }
+const { paper: p, lang } = Astro.props;
+const status = pick(p.status, lang);
+const summary = pick(p.summary, lang);
+const Shot = p.pdf ? 'a' : 'span';
+---
+<li>
+  <Shot class="shot" href={p.pdf} data-label={p.pdf ? t(lang, 'openPdf') : undefined} aria-label={p.pdf ? `${t(lang, 'openPdf')}: ${p.title}` : undefined}>
+    {p.image ? <img src={`/papers/${p.image}`} alt="" loading="lazy" /> : <Fragment set:html={paperPlaceholderSvg(p.title)} />}
+  </Shot>
+  <div>
+    <div class="when">{p.year}{status && `, ${status}`}</div>
+    <h3>{p.pdf ? <a class="u" href={p.pdf}>{p.title}</a> : p.title}</h3>
+    <div class="sub">{p.authors.join(', ')}</div>
+    {summary && <p>{summary}</p>}
+    <div class="links">
+      {p.pdf && <a class="pill small out" href={p.pdf}>PDF<Fragment set:html={OUT} /></a>}
+      {p.code && <a class="pill small out" href={p.code}>Code<Fragment set:html={OUT} /></a>}
+      {p.bibtex && <CopyButton lang={lang} text={p.bibtex.trim()} label="BibTeX" class="pill small" />}
+    </div>
+  </div>
+</li>

@@ -1,0 +1,19 @@
+# One entry per paper: title, year, authors, optional status {en, zh}, summary {en, zh}, pdf, code, bibtex, image.
+# `image` is a file in public/papers/ (4:3 works best); without it a placeholder is drawn.
+# `hidden: true` keeps an entry off the pages, but this file is public in the repository:
+# do not write anything here that is not ready to be seen.
+- title: "Meta Models: Models that Model Learning"
+  year: 2026
+  authors: [Peihang Li, Ziming Liu]
+  status: { en: arXiv preprint, zh: arXiv 预印本 }
+  summary:
+    en: Every training run leaves evidence about how models learn. We study models that read it, and predict how other training runs will go before they are run.
+    zh: 每一次训练都会留下模型如何学习的证据。我们研究能读懂这些证据的模型，在训练开始之前预测它的走向。
+  pdf: https://arxiv.org/pdf/2610.37001
+  bibtex: |
+    @article{li2026metamodels,
+      title = {Meta Models: Models that Model Learning},
+      author = {Li, Peihang and Liu, Ziming},
+      journal = {arXiv preprint arXiv:2610.37001},
+      year = {2026}
+    }

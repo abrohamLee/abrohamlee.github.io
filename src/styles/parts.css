@@ -1,0 +1,42 @@
+/* pill: quiet chip that darkens on hover */
+.pill { display: inline-flex; align-items: center; gap: .4rem; padding: .34rem .85rem; border-radius: 999px; background: var(--chip); border: 1px solid transparent; font-size: .9rem; text-decoration: none; white-space: nowrap; transition: background-color .2s ease-out, border-color .2s ease-out; }
+.pill:hover, .pill:focus-visible { background: var(--chip-hover); }
+.pill[aria-current] { border-color: var(--ink); }
+.pill.small { font-size: .8rem; padding: .18rem .65rem; }
+.pill svg { width: 11px; height: 11px; transition: transform .25s var(--ease); }
+.pill.out:hover svg, .pill.out:focus-visible svg { transform: translate(2px, -2px); }
+
+/* arrow button: the arrow leaves to the right while a second one arrives from the left */
+.go { display: inline-flex; align-items: center; gap: .7rem; padding: .42rem .42rem .42rem 1.15rem; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; font-size: .96rem; white-space: nowrap; }
+.go .disc { position: relative; width: 2rem; height: 2rem; border-radius: 50%; background: var(--paper); color: var(--ink); overflow: hidden; flex: none; transition: transform .35s var(--ease); }
+.go .disc svg { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; transition: transform .35s var(--ease); }
+.go .disc svg + svg { transform: translateX(-2rem); }
+.go:hover .disc, .go:focus-visible .disc { transform: scale(1.08); }
+.go:hover .disc svg, .go:focus-visible .disc svg { transform: translateX(2rem); }
+.go:hover .disc svg + svg, .go:focus-visible .disc svg + svg { transform: translateX(0); }
+.go.light { background: var(--chip); color: var(--ink); }
+.go.light .disc { background: var(--ink); color: var(--paper); }
+
+/* plain rectangular button */
+.plain { display: inline-block; padding: .5rem 1.35rem; border-radius: 9px; background: var(--chip); border: 1px solid var(--rule); text-decoration: none; color: #3b4248; transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
+.plain:hover, .plain:focus-visible { background: var(--chip-hover); border-color: #c9c5b8; color: var(--ink); }
+
+/* underline that draws itself from the left */
+.u { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease); padding-bottom: .1em; }
+.u:hover, .u:focus-visible, a:hover > .u, a:focus-visible > .u { background-size: 100% 1px; }
+
+/* language switch: two links and a sliding thumb */
+.switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--chip); font-size: .86rem; }
+.switch a { position: relative; z-index: 1; padding: .22rem .7rem; border-radius: 999px; color: var(--muted); text-decoration: none; text-align: center; transition: color .25s; }
+.switch a[aria-current] { color: var(--paper); }
+.switch::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); transition: transform .35s var(--ease); }
+.switch[data-lang="zh"]::before { transform: translateX(100%); }
+
+/* copy button: the label swaps to a confirmation */
+.copy { position: relative; overflow: hidden; }
+.copy .idle, .copy .done { display: inline-block; transition: transform .3s var(--ease), opacity .2s; }
+.copy .done { position: absolute; left: 0; right: 0; text-align: center; transform: translateY(120%); opacity: 0; }
+.copy.ok .idle { transform: translateY(-120%); opacity: 0; }
+.copy.ok .done { transform: none; opacity: 1; }
+
+.tag { padding: .1rem .55rem; border-radius: 999px; background: var(--chip); color: var(--ink); font-size: .8rem; white-space: nowrap; }

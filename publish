@@ -1,0 +1,32 @@
+#!/bin/bash
+# ./publish — build the site, and if it builds, commit and push. GitHub then deploys it.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if ! git remote get-url origin >/dev/null 2>&1; then
+  echo "No git remote named origin yet, so there is nowhere to publish to. Nothing was changed." >&2
+  exit 1
+fi
+branch=$(git symbolic-ref --short -q HEAD || echo "(no branch)")
+if [ "$branch" != main ]; then
+  echo "You are on branch \"$branch\". The site deploys from main; switch to it first. Nothing was changed." >&2
+  exit 1
+fi
+
+npm run build
+
+# Only finished posts, site data and public files. Drafts and code changes are left alone.
+node scripts/stage-content.mjs
+if git diff --cached --quiet; then
+  echo "Nothing new to commit."
+else
+  posts=$(git diff --cached --name-only -- src/content/posts | cut -d/ -f4 | sort -u | paste -sd, - | sed 's/,/, /g')
+  msg=$(mktemp)
+  trap 'rm -f "$msg"' EXIT
+  if [ -n "$posts" ]; then printf 'Publish: %s\n' "$posts" > "$msg"; else printf 'Update site\n' > "$msg"; fi
+  echo "Publishing these files:"; git diff --cached --name-only | sed 's/^/  /'
+  git commit -q -F "$msg"
+  echo "Committed: $(head -1 "$msg")"
+fi
+git push origin main
+echo "Pushed. The site updates in a minute or two."

@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import ArrowButton from './ArrowButton.astro';
+import CopyButton from './CopyButton.astro';
+import PostCard from './PostCard.astro';
+import PostRow from './PostRow.astro';
+import PaperItem from './PaperItem.astro';
+import TalkItem from './TalkItem.astro';
+import Rise from './Rise.astro';
+import { OUT } from './icons';
+import { bannerSvg } from '../lib/art';
+import { loadPosts } from '../lib/content';
+import { papers as loadPapers, site as loadSite, talks as loadTalks } from '../lib/data';
+import { localePath, other, pick, t, type Lang } from '../lib/i18n';
+import { versionFor } from '../lib/posts';
+import { leadSentence, segments } from '../lib/text';
+import '../styles/home.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const site = loadSite();
+const { posts, entryOf } = await loadPosts();
+const papers = loadPapers();
+const talks = loadTalks();
+const banner = bannerSvg();
+
+const [lead, rest] = leadSentence(pick(site.hero, lang) ?? '');
+const leadWords = segments(lead, lang).filter((s) => s.word).length;
+const questions = pick(site.questions, lang) ?? [];
+const listed = posts.map((p) => versionFor(p, lang));
+const cards = listed.slice(0, 3);
+const rows = listed.slice(3, 9);
+const HOME_PAPERS = 3, HOME_TALKS = 3;
+---
+<Base lang={lang} description={pick(site.hero, lang)} alternate={{ lang: other(lang), href: localePath(other(lang), '/') }}>
+  <section class="wrap hero">
+    <h1><b><Rise text={lead} lang={lang} /></b>{rest && <Fragment>{lang === 'en' ? ' ' : ''}<Rise text={rest} lang={lang} start={leadWords} /></Fragment>}</h1>
+    <div class="lede">
+      <ArrowButton href="#contact">{t(lang, 'writeToMe')}</ArrowButton>
+    </div>
+    <div class="banner" role="img" aria-label={t(lang, 'bannerAlt')} data-banner={JSON.stringify(banner.waves)} set:html={banner.svg} />
+  </section>
+
+  <section class="wrap band" id="about">
+    <header><h2>{t(lang, 'about')}</h2></header>
+    <div class="about">
+      <p class="big">{pick(site.about, lang)}</p>
+      {questions.length > 0 && (
+        <div>
+          <h3>{t(lang, 'questions')}</h3>
+          <ol>{questions.map((q) => <li>{q}</li>)}</ol>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {listed.length > 0 && (
+    <section class="wrap band" id="writing">
+      <header><h2>{t(lang, 'writing')}</h2><ArrowButton href={localePath(lang, '/writing/')} light>{t(lang, 'allPosts')}</ArrowButton></header>
+      <div class="cards">{cards.map((v) => <PostCard version={v} lang={lang} entry={entryOf(v.slug, v.lang)} />)}</div>
+      {rows.length > 0 && <ul class="rows">{rows.map((v) => <PostRow version={v} lang={lang} />)}</ul>}
+    </section>
+  )}
+
+  {papers.length + talks.length > 0 && (
+    <section class="wrap band" id="research">
+      <header><h2>{t(lang, 'research')}</h2><ArrowButton href={localePath(lang, '/research/')} light>{t(lang, 'fullList')}</ArrowButton></header>
+      {papers.length > 0 && <ul class="papers">{papers.slice(0, HOME_PAPERS).map((p) => <PaperItem paper={p} lang={lang} />)}</ul>}
+      {talks.length > 0 && (
+        <Fragment>
+          <h3 class="minor">{t(lang, 'talks')}</h3>
+          <ul class="talks">{talks.slice(0, HOME_TALKS).map((k) => <TalkItem talk={k} lang={lang} />)}</ul>
+        </Fragment>
+      )}
+    </section>
+  )}
+
+  <section class="wrap band" id="contact">
+    <header><h2>{t(lang, 'contact')}</h2></header>
+    <div class="contact">
+      <div>
+        <p class="big">{pick(site.contact, lang)}</p>
+        <div class="acts">
+          <ArrowButton href={`mailto:${site.email}`}>{t(lang, 'writeToMe')}</ArrowButton>
+          <CopyButton lang={lang} text={site.email} label={t(lang, 'copyEmail')} class="pill large" />
+        </div>
+      </div>
+      <ul>
+        {site.links.map((l) => (
+          <li>
+            {l.href
+              ? <a href={l.href} rel="me noopener"><b class="u">{l.label}</b><span>{pick(l.note, lang)}<Fragment set:html={OUT} /></span></a>
+              : <span class="row"><b>{l.label}</b><span>{pick(l.note, lang)}</span></span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

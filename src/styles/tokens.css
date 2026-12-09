@@ -1,0 +1,21 @@
+:root {
+  --paper: #f7f5ef;
+  --ink: #161b20;
+  --muted: #646d75;
+  --faint: #a3a8a8;
+  --rule: #dcd9cf;
+  --chip: #eceae1;
+  --chip-hover: #e1ded3;
+  --panel: #fdfcf9;
+  --plate: #ebe9df;
+  --slate: #1e1e1c;
+  --slate-rule: #3a3a37;
+  --slate-text: #b9b8b0;
+  --slate-strong: #fbfaf5;
+  --serif: "Newsreader Variable", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --sans: "Schibsted Grotesk Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --page: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}

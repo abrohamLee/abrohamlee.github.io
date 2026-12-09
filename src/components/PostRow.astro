@@ -1,0 +1,15 @@
+---
+import PostTags from './PostTags.astro';
+import { ARROW } from './icons';
+import { postUrl, type PostVersion } from '../lib/posts';
+import { formatDate, type Lang } from '../lib/i18n';
+interface Props { version: PostVersion; lang: Lang }
+const { version: v, lang } = Astro.props;
+---
+<li>
+  <a href={postUrl(v.slug, v.lang)}>
+    <time class="d" datetime={v.date.toISOString().slice(0, 10)}>{formatDate(v.date, lang)}</time>
+    <span class="t" lang={v.lang}><Fragment set:html={ARROW} /><span>{v.title}</span></span>
+    <PostTags version={v} lang={lang} />
+  </a>
+</li>

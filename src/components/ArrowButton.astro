@@ -1,0 +1,6 @@
+---
+import { ARROW } from './icons';
+interface Props { href: string; light?: boolean }
+const { href, light = false } = Astro.props;
+---
+<a class:list={['go', { light }]} href={href}><slot /><span class="disc" set:html={ARROW + ARROW} /></a>

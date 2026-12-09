@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { coverSvg } from '../lib/art';
+import { t, type Lang } from '../lib/i18n';
+import type { PostEntry } from '../lib/content';
+// A post's own cover image if it names one, otherwise the generated collage.
+interface Props { slug: string; lang: Lang; entry?: PostEntry; width?: number; height?: number; class?: string }
+const { slug, lang, entry, width = 400, height = 300, class: cls = 'cover' } = Astro.props;
+const own = entry?.data.cover;
+---
+{own
+  ? <span class={cls}><Image src={own} alt="" width={width * 2} height={height * 2} fit="cover" /></span>
+  : <span class={cls} role="img" aria-label={t(lang, 'coverAlt')} set:html={coverSvg(slug, { width, height })} />}

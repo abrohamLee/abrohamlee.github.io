@@ -1,0 +1,11 @@
+---
+import PostPage from '../../components/PostPage.astro';
+import { loadPosts } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { posts } = await loadPosts();
+  return posts.filter((p) => p.versions.en).map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+---
+<PostPage slug={slug} lang="en" />

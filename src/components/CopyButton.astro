@@ -1,0 +1,10 @@
+---
+import { t, type Lang } from '../lib/i18n';
+// `text` copies a fixed string; `from` copies the text of the element matching that selector
+// inside the nearest [data-copy-scope].
+interface Props { lang: Lang; text?: string; from?: string; label?: string; class?: string }
+const { lang, text, from, label, class: cls = 'pill' } = Astro.props;
+---
+<button class:list={[cls, 'copy']} type="button" data-copy={text} data-copy-from={from} data-done={t(lang, 'copied')}>
+  <slot /><span class="idle">{label ?? t(lang, 'copy')}</span><span class="done" aria-hidden="true">{t(lang, 'copied')}</span><span class="sr" role="status"></span>
+</button>

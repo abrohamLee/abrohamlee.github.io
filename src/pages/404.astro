@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import ArrowButton from '../components/ArrowButton.astro';
+import { t } from '../lib/i18n';
+---
+<Base lang="en" title="Not found" noindex hideSwitch>
+  <section class="wrap missing">
+    <h1>{t('en', 'notFound')} <span lang="zh">{t('zh', 'notFound')}</span></h1>
+    <ArrowButton href="/">{t('en', 'backHome')}</ArrowButton>
+  </section>
+</Base>

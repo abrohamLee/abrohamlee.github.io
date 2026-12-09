@@ -1,0 +1,7 @@
+# Writing sections. Add, remove or rename here; menus and lists follow.
+- { id: alignment,        en: Alignment,        zh: 对齐 }
+- { id: interpretability, en: Interpretability, zh: 可解释性 }
+- { id: engineering,      en: Engineering,      zh: 工程 }
+- { id: science,          en: Science,          zh: 科学 }
+- { id: economics,        en: Economics,        zh: 经济 }
+- { id: societal-impacts, en: Societal Impacts, zh: 社会影响 }

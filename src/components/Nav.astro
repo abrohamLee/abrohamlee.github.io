@@ -1,0 +1,51 @@
+---
+import LangSwitch from './LangSwitch.astro';
+import { CHEVRON } from './icons';
+import { localePath, t, type Lang } from '../lib/i18n';
+import { site as loadSite } from '../lib/data';
+import { loadPosts } from '../lib/content';
+import { hasResearch, writingMenu } from '../lib/nav';
+
+interface Props { lang: Lang; alternate?: { lang: Lang; href: string }; hideSwitch?: boolean; current?: 'writing' | 'research' | 'contact' }
+const { lang, alternate, hideSwitch = false, current } = Astro.props;
+const site = loadSite();
+const { posts } = await loadPosts();
+const menu = writingMenu(posts, lang);
+const research = hasResearch();
+const half = Math.ceil(menu.length / 2);
+const columns = menu.length > 4 ? [menu.slice(0, half), menu.slice(half)] : [menu];
+const showSwitch = !hideSwitch && alternate;
+const cur = (key: string) => (current === key ? 'page' : undefined);
+---
+<header class="wrap top">
+  <a class="name" href={localePath(lang, '/')}>{site.name}</a>
+
+  <nav class="wide" aria-label="Main">
+    {menu.length > 0 && (
+      <div class="menu" data-menu>
+        <button class="pill" type="button" aria-expanded="false" aria-controls="writing-panel" aria-current={cur('writing')}>{t(lang, 'writing')}<Fragment set:html={CHEVRON} /></button>
+        <div class="panel" id="writing-panel">
+          <div class:list={['cols', { one: columns.length === 1 }]}>
+            <span class="hl"></span>
+            {columns.map((col) => (
+              <div class="col">{col.map((m) => <a href={m.href}>{m.label}<small>{m.count}</small></a>)}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
+    {research && <a class="pill" href={localePath(lang, '/research/')} aria-current={cur('research')}>{t(lang, 'research')}</a>}
+    <a class="pill" href={localePath(lang, '/#contact')}>{t(lang, 'contact')}</a>
+    {showSwitch && <LangSwitch lang={lang} alternate={alternate} />}
+  </nav>
+
+  <details class="sheet">
+    <summary class="pill">{t(lang, 'menu')}</summary>
+    <nav aria-label="Main">
+      {menu.length > 0 && <a href={localePath(lang, '/writing/')}>{t(lang, 'writing')}</a>}
+      {research && <a href={localePath(lang, '/research/')}>{t(lang, 'research')}</a>}
+      <a href={localePath(lang, '/#contact')}>{t(lang, 'contact')}</a>
+      {showSwitch && <LangSwitch lang={lang} alternate={alternate} />}
+    </nav>
+  </details>
+</header>

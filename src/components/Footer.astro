@@ -1,0 +1,13 @@
+---
+import { localePath, type Lang } from '../lib/i18n';
+import { site as loadSite } from '../lib/data';
+const site = loadSite();
+interface Props { lang: Lang; joined?: boolean }
+const { lang, joined = false } = Astro.props;
+---
+<footer class:list={['end', { joined }]}>
+  <div class="wrap">
+    <a class="name" href={localePath(lang, '/')}>{site.name}</a>
+    <nav aria-label="Feeds"><a href={localePath(lang, '/rss.xml')}>RSS</a></nav>
+  </div>
+</footer>

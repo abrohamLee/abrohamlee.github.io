@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PaperItem from './PaperItem.astro';
+import TalkItem from './TalkItem.astro';
+import { papers as loadPapers, talks as loadTalks } from '../lib/data';
+import { localePath, other, t, type Lang } from '../lib/i18n';
+import '../styles/home.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const papers = loadPapers();
+const talks = loadTalks();
+const empty = papers.length + talks.length === 0;
+---
+<Base lang={lang} title={t(lang, 'research')} alternate={{ lang: other(lang), href: localePath(other(lang), '/research/') }} current="research" noindex={empty}>
+  <section class="wrap listing">
+    <h1>{t(lang, 'research')}</h1>
+    {empty && <p class="empty">{t(lang, 'noResearch')}</p>}
+    {papers.length > 0 && <ul class="papers">{papers.map((p) => <PaperItem paper={p} lang={lang} />)}</ul>}
+    {talks.length > 0 && (
+      <Fragment>
+        <h2 class="minor">{t(lang, 'talks')}</h2>
+        <ul class="talks">{talks.map((k) => <TalkItem talk={k} lang={lang} />)}</ul>
+      </Fragment>
+    )}
+  </section>
+</Base>

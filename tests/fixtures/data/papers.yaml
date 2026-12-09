@@ -1,0 +1,14 @@
+- title: "Sample paper one"
+  year: 2026
+  authors: [Test Author, Second Author]
+  status: { en: Preprint, zh: 预印本 }
+  summary: { en: A sample paper summary., zh: 示例论文摘要。 }
+  pdf: https://example.org/one.pdf
+  bibtex: |
+    @article{sample2026one,
+      title = {Sample paper one}
+    }
+- title: "Sample hidden paper"
+  year: 2025
+  authors: [Test Author]
+  hidden: true

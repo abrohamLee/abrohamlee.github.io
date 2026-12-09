@@ -1,0 +1,15 @@
+---
+import Cover from './Cover.astro';
+import PostTags from './PostTags.astro';
+import { postUrl, type PostVersion } from '../lib/posts';
+import type { Lang } from '../lib/i18n';
+import type { PostEntry } from '../lib/content';
+interface Props { version: PostVersion; lang: Lang; entry?: PostEntry }
+const { version: v, lang, entry } = Astro.props;
+---
+<a class="card" href={postUrl(v.slug, v.lang)}>
+  <Cover slug={v.slug} lang={lang} entry={entry} />
+  <PostTags version={v} lang={lang} date />
+  <h3 lang={v.lang}><span class="u">{v.title}</span></h3>
+  <p lang={v.lang}>{v.summary}</p>
+</a>

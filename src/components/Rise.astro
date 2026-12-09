@@ -1,0 +1,10 @@
+---
+import { segments } from '../lib/text';
+import type { Lang } from '../lib/i18n';
+// Text whose words rise into place once on load. `start` continues the stagger from a previous run.
+interface Props { text: string; lang: Lang; start?: number }
+const { text, lang, start = 0 } = Astro.props;
+let i = start;
+const parts = segments(text, lang);
+---
+{parts.map((p) => (p.word ? <span class="w" style={`--i:${i++}`}>{p.text}</span> : p.text))}

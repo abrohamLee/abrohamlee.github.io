@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/parts.css';
+import '../styles/nav.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../lib/i18n';
+import { site as loadSite } from '../lib/data';
+const site = loadSite();
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  alternate?: { lang: Lang; href: string };
+  hideSwitch?: boolean;
+  current?: 'writing' | 'research' | 'contact';
+  joinedFooter?: boolean;
+  noindex?: boolean;
+}
+const { lang, title, description, image, alternate, hideSwitch, current, joinedFooter, noindex } = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const canonical = abs(Astro.url.pathname);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {alternate && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {alternate && <link rel="alternate" hreflang={alternate.lang} href={abs(alternate.href)} />}
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={image ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    {description && <meta property="og:description" content={description} />}
+    {image && <meta property="og:image" content={abs(image)} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={abs(lang === 'zh' ? '/zh/rss.xml' : '/rss.xml')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <Nav lang={lang} alternate={alternate} hideSwitch={hideSwitch} current={current} />
+    <main><slot /></main>
+    <Footer lang={lang} joined={joinedFooter} />
+    <script>
+      import '../scripts/ui.ts';
+    </script>
+  </body>
+</html>

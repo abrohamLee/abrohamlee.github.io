@@ -1,0 +1,16 @@
+---
+import { OUT } from './icons';
+import { pick, type Lang } from '../lib/i18n';
+import type { Talk } from '../lib/data';
+interface Props { talk: Talk; lang: Lang }
+const { talk: k, lang } = Astro.props;
+const venue = pick(k.venue, lang);
+---
+<li>
+  <span class="d">{k.date}</span>
+  <div><div class="t">{k.title}</div>{venue && <div class="sub">{venue}</div>}</div>
+  <div class="links">
+    {k.slides && <a class="pill small out" href={k.slides}>Slides<Fragment set:html={OUT} /></a>}
+    {k.video && <a class="pill small out" href={k.video}>Video<Fragment set:html={OUT} /></a>}
+  </div>
+</li>

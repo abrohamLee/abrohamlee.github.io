@@ -1,0 +1,13 @@
+---
+import Listing from '../../../components/Listing.astro';
+import { loadPosts } from '../../../lib/content';
+import { sectionCounts } from '../../../lib/posts';
+
+// Only sections that have posts get a page.
+export async function getStaticPaths() {
+  const { posts } = await loadPosts();
+  return Object.keys(sectionCounts(posts)).map((section) => ({ params: { section } }));
+}
+const { section } = Astro.params;
+---
+<Listing lang="en" section={section} />

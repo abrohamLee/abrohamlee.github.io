@@ -1,0 +1,11 @@
+---
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; alternate: { lang: Lang; href: string } }
+const { lang, alternate } = Astro.props;
+const here = Astro.url.pathname;
+const href = (l: Lang) => (l === lang ? here : alternate.href);
+---
+<nav class="switch" data-lang={lang} aria-label={t(lang, 'language')}>
+  <a href={href('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  <a href={href('zh')} hreflang="zh" lang="zh" aria-current={lang === 'zh' ? 'true' : undefined}>中文</a>
+</nav>

@@ -1,0 +1,115 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import '../styles/post.css';
+import Base from '../layouts/Base.astro';
+import Cover from './Cover.astro';
+import CopyButton from './CopyButton.astro';
+import { COPY } from './icons';
+import { loadPosts } from '../lib/content';
+import { sections } from '../lib/data';
+import { bibtex } from '../lib/bibtex';
+import { formatDate, t, type Lang } from '../lib/i18n';
+import { sectionUrl } from '../lib/nav';
+import { alternateOf, neighbours, postUrl, related, versionFor } from '../lib/posts';
+
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+const { posts, entryOf } = await loadPosts();
+const post = posts.find((p) => p.slug === slug)!;
+const v = post.versions[lang]!;
+const entry = entryOf(slug, lang)!;
+const { Content, headings } = await render(entry);
+
+// The footnote list brings its own hidden h2; it is not a section of the post.
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
+const num = (i: number) => String(i + 1).padStart(2, '0');
+const section = sections().find((s) => s.id === v.section);
+const alternate = alternateOf(post, lang);
+const { prev, next } = neighbours(posts, slug);
+const relatedPosts = related(posts, slug, 2).map((p) => versionFor(p, lang));
+const url = new URL(postUrl(slug, lang), Astro.site).href;
+const citation = bibtex(v, url);
+const acknowledgments = v.acknowledgments?.trim().split(/\n\s*\n/) ?? [];
+const day = v.date.toISOString().slice(0, 10);
+---
+<Base lang={lang} title={v.title} description={v.summary} image={`/og/${slug}.png`} alternate={alternate} hideSwitch={!alternate} current="writing" joinedFooter>
+  <article class="post" data-fig-label={lang === 'zh' ? '图' : 'FIGURE'}>
+    <div class="wrap">
+      <header class="post-head">
+        <h1>{v.title}</h1>
+        {v.paper && <div class="acts"><a class="plain" href={v.paper}>{t(lang, 'readPaper')}</a></div>}
+      </header>
+
+      {toc.length > 0 && (
+        <details class="toc-bar">
+          <summary><span>{t(lang, 'contents')}</span></summary>
+          <ol>{toc.map((h, i) => <li><a href={`#${h.slug}`}><span class="n">{num(i)}</span><span>{h.text}</span></a></li>)}</ol>
+        </details>
+      )}
+
+      <div class="post-body">
+        <div class="side left">
+          {toc.length > 0 && (
+            <nav class="toc" aria-label={t(lang, 'contents')}>
+              <ol>
+                {toc.map((h, i) => <li><a href={`#${h.slug}`}><span class="n">{num(i)}</span><span>{h.text}</span></a></li>)}
+              </ol>
+              <span class="mark" aria-hidden="true"></span>
+            </nav>
+          )}
+        </div>
+
+        <div class="prose" lang={lang}>
+          <Cover slug={slug} lang={lang} entry={entry} width={800} height={450} class="post-cover" />
+          <p class="by">{v.authors.join(', ')}</p>
+          <Content />
+          {(prev || next) && (
+            <nav class="next" aria-label={`${t(lang, 'previous')} / ${t(lang, 'next')}`}>
+              {[['previous', prev], ['next', next]].map(([key, p]) => {
+                if (!p || typeof p === 'string') return <span></span>;
+                const n = versionFor(p, lang);
+                return <a href={postUrl(n.slug, n.lang)}><small>{t(lang, key as string)}</small><strong lang={n.lang}>{n.title}</strong></a>;
+              })}
+            </nav>
+          )}
+        </div>
+
+        <aside class="side right">
+          <dl class="meta-list">
+            <div><dt>{t(lang, 'published')}</dt><dd><time datetime={day}>{formatDate(v.date, lang)}</time></dd></div>
+            {section && <div><dt>{t(lang, 'section')}</dt><dd><a class="u" href={sectionUrl(lang, section.id)}>{section[lang]}</a></dd></div>}
+            {v.topics.length > 0 && <div><dt>{t(lang, 'topics')}</dt><dd>{v.topics.map((x) => <span>{x}</span>)}</dd></div>}
+          </dl>
+          {relatedPosts.length > 0 && (
+            <div class="related">
+              <p>{t(lang, 'related')}</p>
+              {relatedPosts.map((r) => (
+                <a href={postUrl(r.slug, r.lang)} lang={r.lang}><small lang={lang}>{formatDate(r.date, lang)}</small>{r.title}</a>
+              ))}
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+
+    <section class="closing" aria-label={t(lang, 'citation')}>
+      <div class="wrap">
+        <h2>{t(lang, acknowledgments.length ? 'acknowledgments' : 'citation')}</h2>
+        <div>
+          {acknowledgments.length > 0 && (
+            <Fragment>
+              <h3>{t(lang, 'acknowledgments')}</h3>
+              {acknowledgments.map((p) => <p>{p}</p>)}
+              <h3>{t(lang, 'citation')}</h3>
+            </Fragment>
+          )}
+          <div class="citebox" data-copy-scope>
+            <div class="bar"><CopyButton lang={lang} from="code" class="boxed"><Fragment set:html={COPY} /></CopyButton></div>
+            <pre tabindex="0"><code>{citation}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
