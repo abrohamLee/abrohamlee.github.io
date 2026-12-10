@@ -1,12 +1,10 @@
 ---
 import Listing from '../../../../components/Listing.astro';
-import { loadPosts } from '../../../../lib/content';
-import { sectionCounts } from '../../../../lib/posts';
+import { sections } from '../../../../lib/data';
 
-// Only sections that have posts get a page.
-export async function getStaticPaths() {
-  const { posts } = await loadPosts();
-  return Object.keys(sectionCounts(posts)).map((section) => ({ params: { section } }));
+// Every section has a page, so the Blog menu never leads nowhere.
+export function getStaticPaths() {
+  return sections().map((s) => ({ params: { section: s.id } }));
 }
 const { section } = Astro.params;
 ---

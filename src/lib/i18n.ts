@@ -12,7 +12,7 @@ export function pick<T>(field: { en?: T; zh?: T } | undefined, lang: Lang): T | 
 }
 
 const STRINGS: Record<string, Record<Lang, string>> = {
-  writing: { en: 'Writing', zh: '文章' },
+  writing: { en: 'Blog', zh: '博客' },
   research: { en: 'Research', zh: '研究' },
   contact: { en: 'Contact', zh: '联系' },
   about: { en: 'About', zh: '关于' },

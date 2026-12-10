@@ -6,13 +6,12 @@ export interface MenuItem { label: string; href: string; count: number }
 
 export const sectionUrl = (lang: Lang, id: string): string => localePath(lang, `/writing/section/${id}/`);
 
-/** Overview plus every section that has at least one post. Empty when there are no posts. */
+/** Overview plus every section, in the order of sections.yaml. A count of 0 means nothing there yet. */
 export function writingMenu(posts: Post[], lang: Lang): MenuItem[] {
-  if (!posts.length) return [];
   const counts = sectionCounts(posts);
   return [
     { label: t(lang, 'overview'), href: localePath(lang, '/writing/'), count: posts.length },
-    ...sections().filter((s) => counts[s.id]).map((s) => ({ label: s[lang], href: sectionUrl(lang, s.id), count: counts[s.id] })),
+    ...sections().map((s) => ({ label: s[lang], href: sectionUrl(lang, s.id), count: counts[s.id] ?? 0 })),
   ];
 }
 

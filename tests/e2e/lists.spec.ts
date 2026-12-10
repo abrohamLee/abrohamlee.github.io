@@ -17,8 +17,11 @@ test('a section page lists only its posts, and the menu count matches', async ({
   await expect(page.locator('.chips a[aria-current="page"]')).toContainText('Science');
 });
 
-test('a section with no posts has no page', async ({ page }) => {
-  expect((await page.goto('/writing/section/economics/'))?.status()).toBe(404);
+test('a section with no posts still has a page that says so', async ({ page }) => {
+  expect((await page.goto('/writing/section/economics/'))?.status()).toBe(200);
+  await expect(page.locator('h1')).toHaveText('Economics');
+  await expect(page.locator('.empty')).toHaveText('Nothing here yet.');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 });
 
 test('the feed is valid XML with absolute links, and Chinese-only posts link to /zh', async ({ page, request }) => {

@@ -28,7 +28,7 @@ const cur = (key: string) => (current === key ? 'page' : undefined);
           <div class:list={['cols', { one: columns.length === 1 }]}>
             <span class="hl"></span>
             {columns.map((col) => (
-              <div class="col">{col.map((m) => <a href={m.href}>{m.label}<small>{m.count}</small></a>)}</div>
+              <div class="col">{col.map((m) => <a href={m.href}>{m.label}{m.count > 0 && <small>{m.count}</small>}</a>)}</div>
             ))}
           </div>
         </div>

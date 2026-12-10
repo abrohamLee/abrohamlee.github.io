@@ -23,7 +23,7 @@ const path = section ? `/writing/section/${section}/` : '/writing/';
     <h1>{title}</h1>
     {chips.length > 1 && (
       <nav class="chips" aria-label={t(lang, 'section')}>
-        {chips.map((c) => <a class="pill" href={c.href} aria-current={c.href === here ? 'page' : undefined}>{c.label} <small>{c.count}</small></a>)}
+        {chips.map((c) => <a class="pill" href={c.href} aria-current={c.href === here ? 'page' : undefined}>{c.label}{c.count > 0 && <Fragment> <small>{c.count}</small></Fragment>}</a>)}
       </nav>
     )}
     {shown.length > 0

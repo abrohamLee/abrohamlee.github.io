@@ -41,14 +41,15 @@ test('writing menu opens on hover, closes on Escape and gives focus back', async
   await expect(button).toBeFocused();
 });
 
-test('writing menu works from the keyboard and lists only sections that have posts', async ({ page }) => {
+test('the Blog menu works from the keyboard and lists every section, with counts where there are posts', async ({ page }) => {
   await page.goto('/');
   const button = page.locator('header .menu > button');
   await button.focus();
   await page.keyboard.press('Enter');
   await expect(button).toHaveAttribute('aria-expanded', 'true');
   const links = page.locator('header .panel a');
-  await expect(links).toHaveText([/Overview\s*3/, /Engineering\s*1/, /Science\s*2/]);
+  await expect(button).toHaveText(/Blog/);
+  await expect(links).toHaveText([/Overview\s*3/, /^Alignment$/, /^Interpretability$/, /Engineering\s*1/, /Science\s*2/, /^Economics$/, /^Societal Impacts$/]);
   await page.keyboard.press('Tab');
   await expect(links.first()).toBeFocused();
 });
@@ -139,4 +140,14 @@ test('clicking the Writing button after hovering it leaves the menu open', async
   await expect(button).toHaveAttribute('aria-expanded', 'true');
   await button.click();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('on a narrow desktop window the open Blog menu stays inside the window', async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 700 });
+  await page.goto('/');
+  await page.locator('header .menu > button').click();
+  const panel = (await page.locator('header .panel').boundingBox())!;
+  expect(panel.x).toBeGreaterThanOrEqual(0);
+  expect(panel.x + panel.width).toBeLessThanOrEqual(780);
+  await expect(page.locator('header .panel a', { hasText: 'Societal Impacts' })).toBeVisible();
 });
